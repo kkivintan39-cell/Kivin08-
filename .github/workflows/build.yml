@@ -31,6 +31,21 @@ jobs:
           python3 -m pip install --user --upgrade pip
           python3 -m pip install --user buildozer cython==0.29.36
 
+      - name: Ignore Android preview build-tools in Buildozer
+        run: |
+         python3 - <<'PY'
+          import pathlib
+          import buildozer.targets.android as android
+          path = pathlib.Path(android.__file__)
+          source = path.read_text()
+          old = 'version = package_name.split(";")[1]\n            build_tools_versions.append(parse(version))'
+          new = 'version = package_name.split(";")[1]\n            if "rc" in version or "preview" in version:\n                continue\n            build_tools_versions.append(parse(version))'
+          if old not in source:
+              raise SystemExit("Could not locate Buildozer build-tools version parser")
+          path.write_text(source.replace(old, new, 1))
+          print("Patched Buildozer to select stable Android build-tools only")
+          PY
+
       - name: Build debug APK
         run: |
           export PATH="$HOME/.local/bin:$PATH"
