@@ -41,9 +41,9 @@ jobs:
           source = path.read_text()
           needle = "            build_tools_versions.append(parse(version))"
           replacement = """            parsed_version = parse(version)
-                      if parsed_version.is_prerelease:
-                          continue
-                      build_tools_versions.append(parsed_version)"""
+              if parsed_version.is_prerelease:
+                  continue
+              build_tools_versions.append(parsed_version)"""
           if needle not in source:
               raise SystemExit("Buildozer build-tools parser changed; cannot apply stable-version filter")
           path.write_text(source.replace(needle, replacement, 1))
