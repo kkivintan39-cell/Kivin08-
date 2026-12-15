@@ -33,7 +33,7 @@ jobs:
 
       - name: Ignore Android preview build-tools in Buildozer
         run: |
-         python3 - <<'PY'
+          python3 - <<'PY'
           import pathlib
           import buildozer.targets.android as android
           path = pathlib.Path(android.__file__)
